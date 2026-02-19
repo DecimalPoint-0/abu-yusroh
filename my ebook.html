@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbuYusroh Trading - Trendline Breakout Ebook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --plum: #8D2D91;
+            --magenta: #F559EF;
+            --deep-bg: #1F0727;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #120418; 
+            color: #ffffff;
+        }
+
+        .page {
+            background: var(--deep-bg);
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            margin: 20px auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #2d0b38;
+        }
+
+        .editable:hover {
+            outline: 2px dashed var(--magenta);
+            cursor: text;
+        }
+
+        .img-placeholder {
+            background: #2d0b38;
+            border: 4px dashed var(--plum);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--magenta);
+            min-height: 200px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .img-placeholder img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .img-placeholder:hover {
+            background: #3d0f4d;
+            border-color: var(--magenta);
+        }
+
+        @media print {
+            body { background: none; }
+            .page { margin: 0; box-shadow: none; page-break-after: always; border: none; }
+            .no-print { display: none; }
+        }
+
+        .brand-accent {
+            width: 100px;
+            height: 5px;
+            background: var(--magenta);
+            margin-bottom: 2rem;
+        }
+
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dotted #4d1a5c;
+            margin-bottom: 0.75rem;
+            color: #e5e7eb;
+        }
+
+        .plum-gradient {
+            background: linear-gradient(135deg, var(--plum) 0%, #5e1e61 100%);
+        }
+
+        .magenta-text {
+            color: var(--magenta);
+        }
+
+        .profile-frame {
+            border: 4px solid var(--plum);
+            padding: 8px;
+            border-radius: 2.5rem;
+            background: linear-gradient(to bottom, #2d0b38, var(--deep-bg));
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Toolbar -->
+    <div class="no-print fixed top-0 left-0 right-0 bg-[#1F0727] shadow-2xl z-50 p-4 flex justify-center gap-4 border-b border-[#3d0f4d]">
+        <button onclick="window.print()" class="bg-[#F559EF] text-white px-6 py-2 rounded-full font-bold hover:opacity-90 transition shadow-lg">
+            <i class="fas fa-file-pdf mr-2"></i> Download / Save PDF
+        </button>
+        <button onclick="toggleEdit()" id="editBtn" class="bg-white/10 text-white px-6 py-2 rounded-full font-bold hover:bg-white/20 transition border border-white/20">
+            <i class="fas fa-edit mr-2"></i> Disable Edit Mode
+        </button>
+        <div class="flex items-center text-sm text-[#F559EF] italic ml-4">
+            <i class="fas fa-info-circle mr-1"></i> Click images to upload
+        </div>
+    </div>
+
+    <div id="ebook-content" class="mt-20">
+        
+        <!-- PAGE 1: COVER & PROFILE -->
+        <div class="page">
+            <div class="text-center mt-10">
+                <h2 class="magenta-text font-bold tracking-[0.4em] uppercase mb-2 editable" contenteditable="true">AbuYusroh Trading</h2>
+                <h1 class="text-6xl font-extrabold text-white mb-6 editable leading-tight" contenteditable="true">The Stress-Free Path <br>to Profitability</h1>
+                <p class="text-xl text-gray-400 mb-8 editable" contenteditable="true">A Masterclass on Trendline Breakout Strategy</p>
+                <div class="brand-accent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-10 mt-12 items-center">
+                <div class="profile-frame">
+                    <div class="img-placeholder rounded-[2rem] h-[400px]">
+                        <img 
+                            src="profilemg.jpg"
+                            alt="Abdulsalam Zikirullah – Founder of AbuYusroh Trading"
+                            class="absolute inset-0 w-full h-full object-cover rounded-[2rem]"
+                        >
+                    </div>
+                </div>              
+                <div>
+                    <h3 class="text-3xl font-bold mb-4 magenta-text editable" contenteditable="true">Abdulsalam Zikirullah</h3>
+                    <p class="text-xs uppercase tracking-widest text-[#8D2D91] mb-6 font-bold">Founder, AbuYusroh Trading</p>
+                    <p class="text-gray-300 leading-relaxed editable" contenteditable="true">
+                        Hi, I’m <strong>Abdulsalam Zikirullah</strong>. I founded AbuYusroh Trading to help traders stop losing money to complexity. For years, I watched mentees struggle with "analysis paralysis." I realized the secret isn't a complex algorithm; it's simplicity and discipline.
+                    </p>
+                    <div class="mt-8 space-y-3">
+                        <div class="toc-item"><span class="editable text-[#F559EF]" contenteditable="true">01. The Philosophy</span><span class="font-bold">P.2</span></div>
+                        <div class="toc-item"><span class="editable text-[#F559EF]" contenteditable="true">02. The Ray Standards</span><span class="font-bold">P.3</span></div>
+                        <div class="toc-item"><span class="editable text-[#F559EF]" contenteditable="true">03. Support & Resistance</span><span class="font-bold">P.4</span></div>
+                        <div class="toc-item"><span class="editable text-[#F559EF]" contenteditable="true">04. Shield & Trigger Execution</span><span class="font-bold">P.5</span></div>
+                        <div class="toc-item"><span class="editable text-[#F559EF]" contenteditable="true">05. Discipline & Rules</span><span class="font-bold">P.6</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-auto text-center border-t border-white/10 pt-6">
+                <p class="text-sm font-semibold text-white/30">© 2026 AbuYusroh Trading | Abdulsalam Zikirullah</p>
+            </div>
+        </div>
+
+        <!-- PAGE 2: PHILOSOPHY -->
+        <div class="page">
+            <h2 class="text-3xl font-bold border-l-8 border-[#8D2D91] pl-4 mb-8 text-white editable" contenteditable="true">01. The AbuYusroh Philosophy</h2>
+            
+            <p class="text-gray-300 text-lg leading-relaxed mb-6 editable" contenteditable="true">
+                If your chart looks like spaghetti, your trading will feel like chaos. In the world of AbuYusroh Trading, we have one core rule: <strong class="magenta-text">If it’s too complicated, it’s probably wrong.</strong>
+            </p>
+
+            <div class="grid grid-cols-2 gap-6 my-8">
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10">
+                    <h4 class="font-bold text-[#F559EF] mb-2 uppercase text-xs tracking-widest">The Problem</h4>
+                    <p class="text-sm text-gray-400 editable" contenteditable="true">Indicators are mathematical calculations based on PAST data. They tell you what happened, not what is happening. We don't drive by only looking in the rearview mirror.</p>
+                </div>
+                <div class="plum-gradient p-6 rounded-2xl shadow-xl text-white border border-[#F559EF]/20">
+                    <h4 class="font-bold mb-2 uppercase text-xs tracking-widest opacity-80">The Solution</h4>
+                    <p class="text-sm editable" contenteditable="true">Price Action is the only truth. We use naked charts and basic structure. By removing the noise, we gain clarity. We wait for the market to reveal its hand.</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4 magenta-text editable" contenteditable="true">The "Patient Professional" Mindset</h3>
+            <p class="text-gray-300 leading-relaxed editable" contenteditable="true">
+                We are not retail gamblers chasing every candle. We are patient professionals. We wait hours—sometimes days—for our specific "Shield & Trigger" setup to form. When the conditions are met, we execute with precision. When they aren't, we remain calm and sit on our hands. This is the path to freedom.
+            </p>
+
+            <<div class="mt-auto">
+                <div class="img-placeholder rounded-3xl h-64">
+                    <img 
+                        src="Firstimg.png"
+                        alt="Trading Workspace with Trendline Break Setup"
+                        class="absolute inset-0 w-full h-full object-cover rounded-3xl"
+                    >
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- PAGE 3: THE STANDARDS (TRENDLINES) -->
+        <div class="page">
+            <h2 class="text-3xl font-bold border-l-8 border-[#8D2D91] pl-4 mb-8 text-white editable" contenteditable="true">02. The Ray Tool Standards</h2>
+            
+            <p class="text-gray-300 mb-6 editable" contenteditable="true">We don't draw lines; we define boundaries. We use the **Ray Tool** because it projects a path into the infinite future, evolving as price respects our structure.</p>
+
+            <div class="space-y-6">
+                <div class="bg-white/5 border border-[#8D2D91] p-6 rounded-3xl">
+                    <h3 class="font-bold text-xl magenta-text mb-3 editable" contenteditable="true">Standard #1: Wick-to-Wick</h3>
+                    <p class="text-gray-300 editable" contenteditable="true">I always draw from the absolute extreme wick of Point A to Point B. If you ignore the wicks, you ignore the market's true rejection points and historical price volatility.</p>
+                </div>
+
+                <div class="bg-red-950/30 border-2 border-red-900/50 p-6 rounded-3xl">
+                    <h3 class="font-bold text-xl text-red-400 mb-3 editable" contenteditable="true">Standard #2: The Intersection Rule</h3>
+                    <p class="text-red-200/70 editable" contenteditable="true">If price candles <strong>cut through</strong> your trendline between your points, the line is dead. A valid trendline should act as a wall. If price intersects it, the structure is broken.</p>
+                </div>
+
+                <div class="bg-[#8D2D91]/20 p-6 rounded-3xl border border-[#8D2D91]/40">
+                    <h3 class="font-bold text-xl text-[#F559EF] mb-3 editable" contenteditable="true">Standard #3: Validation</h3>
+                    <p class="text-gray-300 editable" contenteditable="true"><strong>2 Touches:</strong> Creates a valid tradable trendline.<br><strong>3 Touches:</strong> Confirms a high-probability structure. These are our "Gold" setups.</p>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-10">
+                <div class="img-placeholder rounded-3xl h-56">
+                    <img 
+                        src="sedondimg.png"
+                        alt="Proper Ray Tool Trendline Setup"
+                        class="absolute inset-0 w-full h-full object-cover rounded-3xl"
+                    >
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- PAGE 4: SUPPORT & RESISTANCE -->
+        <div class="page">
+            <h2 class="text-3xl font-bold border-l-8 border-[#8D2D91] pl-4 mb-8 text-white editable" contenteditable="true">03. Support & Resistance</h2>
+            
+            <p class="text-gray-300 mb-6 editable" contenteditable="true">S/R is your <strong>Extra Confluence</strong>. While the trendline break is our main engine, S/R levels help us find targets and ranging confirmation.</p>
+
+            <div class="space-y-6">
+                <div class="border-t-4 border-[#F559EF] pt-4">
+                    <h3 class="font-bold text-xl text-white mb-2 editable" contenteditable="true">The 4px Standard</h3>
+                    <p class="text-gray-400 editable" contenteditable="true">I use a clean, <strong>4px thick horizontal line</strong>. This forces precision and creates a clear visual boundary for targets and key psychological levels.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-5 bg-white/5 rounded-3xl border border-white/10">
+                        <h4 class="font-bold mb-2 magenta-text editable" contenteditable="true">Top-Down Flow</h4>
+                        <p class="text-sm text-gray-400 editable" contenteditable="true">4HR (The Weight) -> 1HR -> 30M -> 15M (The Entry). Adjust lines as you refine structure down.</p>
+                    </div>
+                    <div class="p-5 bg-white/5 rounded-3xl border border-white/10">
+                        <h4 class="font-bold mb-2 magenta-text editable" contenteditable="true">Body Over Wick</h4>
+                        <p class="text-sm text-gray-400 editable" contenteditable="true">Prioritize where the candle bodies are closing. A wick poke is fine, but body closes signal a shift.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-[#8D2D91] to-[#1F0727] p-8 rounded-[2rem] border border-[#F559EF]/30">
+                    <h4 class="font-bold mb-2 uppercase text-xs text-[#F559EF] tracking-widest">AbuYusroh Tip:</h4>
+                    <p class="text-xl italic font-light text-white editable" contenteditable="true">"S/R is the seasoning, the trendline is the meat. Use S/R for targets and range-break confirmations."</p>
+                </div>
+            </div>
+
+            <div class="mt-auto">
+                <div class="img-placeholder rounded-3xl h-72">
+                    <img 
+                        src="thirdimg (2).png"
+                        alt="Multi-Timeframe Support and Resistance Analysis"
+                        class="absolute inset-0 w-full h-full object-cover rounded-3xl"
+                    >
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- PAGE 5: EXECUTION MODEL -->
+        <div class="page">
+            <h2 class="text-3xl font-bold border-l-8 border-[#8D2D91] pl-4 mb-8 text-white editable" contenteditable="true">04. The Shield & Trigger Model</h2>
+            
+            <p class="text-gray-300 mb-8 editable" contenteditable="true">The interaction between two trendlines defines our entry and our safety. This is how we protect our capital.</p>
+
+            <div class="space-y-10">
+                <div class="flex gap-8">
+                    <div class="flex-shrink-0 w-16 h-16 bg-[#F559EF] rounded-full flex items-center justify-center text-white text-2xl font-black shadow-[0_0_20px_rgba(245,89,239,0.4)]">T</div>
+                    <div>
+                        <h3 class="font-bold text-xl magenta-text mb-2 editable" contenteditable="true">The Trigger Line</h3>
+                        <p class="text-gray-300 editable" contenteditable="true">The trendline price is currently respecting. We wait for a <strong>15-Minute candle to CLOSE</strong> outside this line.</p>
+                        <div class="mt-3 p-3 bg-[#F559EF]/10 border-l-4 border-[#F559EF] font-bold text-sm text-[#F559EF] editable" contenteditable="true">
+                            MANDATORY: We never enter mid-candle. The 15m close is our final confirmation.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-8">
+                    <div class="flex-shrink-0 w-16 h-16 bg-[#8D2D91] rounded-full flex items-center justify-center text-white text-2xl font-black shadow-lg">S</div>
+                    <div>
+                        <h3 class="font-bold text-xl text-white mb-2 editable" contenteditable="true">The Shield Line</h3>
+                        <p class="text-gray-300 editable" contenteditable="true">The opposing trendline that protects our capital. It acts as our logical exit if price reverts.</p>
+                        <div class="mt-3 p-3 bg-white/5 border-l-4 border-[#8D2D91] font-bold text-sm text-gray-400 editable" contenteditable="true">
+                            STOP LOSS: Your SL goes behind the Shield Line. If price hits it, the trade idea is dead.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-white/10">
+                    <div>
+                        <h4 class="font-bold text-xs uppercase text-[#8D2D91] mb-2 editable" contenteditable="true">Risk Management</h4>
+                        <p class="text-sm text-gray-400 editable" contenteditable="true">Aim for 1:2 Minimum. Use the next 4px S/R line or Shield Line for potential targets.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs uppercase text-[#8D2D91] mb-2 editable" contenteditable="true">Execution Window</h4>
+                        <p class="text-sm text-gray-400 editable" contenteditable="true">Only on 15-Minute closes. This filters out lower-timeframe fakeouts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-6">
+                <div class="img-placeholder rounded-3xl h-56">
+                    <img 
+                        src="fourthimg.png"
+                        alt="Entry and Stop-Loss Placement on Trendline Break"
+                        class="absolute inset-0 w-full h-full object-cover rounded-3xl"
+                    >
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- PAGE 6: DISCIPLINE -->
+        <div class="page">
+            <h2 class="text-3xl font-bold border-l-8 border-[#8D2D91] pl-4 mb-8 text-white editable" contenteditable="true">05. Discipline & Rules</h2>
+            
+            <p class="text-gray-300 mb-8 editable" contenteditable="true">Trading is 90% discipline. Do not trade if these conditions exist:</p>
+
+            <div class="grid grid-cols-2 gap-6">
+                <div class="p-6 border border-white/10 rounded-[2rem] bg-white/5">
+                    <i class="fas fa-expand magenta-text mb-4 text-2xl"></i>
+                    <h4 class="font-bold mb-2 text-white editable" contenteditable="true">Massive Candles</h4>
+                    <p class="text-xs text-gray-500 editable" contenteditable="true">If the breakout candle is huge, your SL is too wide. The RR ratio is broken. Let it go.</p>
+                </div>
+                <div class="p-6 border border-white/10 rounded-[2rem] bg-white/5">
+                    <i class="fas fa-calendar-times magenta-text mb-4 text-2xl"></i>
+                    <h4 class="font-bold mb-2 text-white editable" contenteditable="true">High-Impact News</h4>
+                    <p class="text-xs text-gray-500 editable" contenteditable="true">News ignores technicals. Protect your capital by staying flat during red-folder events.</p>
+                </div>
+                <div class="p-6 border border-white/10 rounded-[2rem] bg-white/5">
+                    <i class="fas fa-brain magenta-text mb-4 text-2xl"></i>
+                    <h4 class="font-bold mb-2 text-white editable" contenteditable="true">Emotional Health</h4>
+                    <p class="text-xs text-gray-500 editable" contenteditable="true">Never trade when stressed or desperate. A calm mind is a profitable mind.</p>
+                </div>
+                <div class="p-6 border border-white/10 rounded-[2rem] bg-white/5">
+                    <i class="fas fa-clock magenta-text mb-4 text-2xl"></i>
+                    <h4 class="font-bold mb-2 text-white editable" contenteditable="true">Market Overlap</h4>
+                    <p class="text-xs text-gray-500 editable" contenteditable="true">Volume matters. Stick to London and NY sessions for reliable breakouts.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <h3 class="text-xl font-bold magenta-text mb-3">
+                    Want to Learn More?
+                </h3>
+            
+                <p class="text-gray-400 mb-6">
+                    Follow me for daily market insights, education, and clean trendline breakdowns.
+                </p>
+            
+                <div class="flex justify-center gap-6 flex-wrap">
+                    <a 
+                        href="https://www.instagram.com/abuyusrohtrading?igsh=MWFzeGZ2eGs0cXZlcA==" 
+                        target="_blank"
+                        class="flex items-center gap-2 px-6 py-3 bg-white/5 border border-[#F559EF]/40 rounded-full text-[#F559EF] font-bold hover:bg-[#F559EF]/10 transition"
+                    >
+                        <i class="fab fa-instagram"></i>
+                        @abuyusrohtrading
+                    </a>
+            
+                    <a 
+                        href="https://t.me/abuyusrohtradingcom" 
+                        target="_blank"
+                        class="flex items-center gap-2 px-6 py-3 bg-white/5 border border-[#8D2D91]/40 rounded-full text-[#F559EF] font-bold hover:bg-[#8D2D91]/20 transition"
+                    >
+                        <i class="fab fa-telegram"></i>
+                        @tradewithabuyusroh
+                    </a>
+                </div>
+            </div>
+            
+
+            <div class="mt-12 plum-gradient text-white p-12 rounded-[3rem] text-center relative shadow-2xl border border-[#F559EF]/30">
+                <h3 class="text-2xl font-bold mb-4 editable" contenteditable="true">Your Path to Freedom Starts Now</h3>
+                <p class="text-gray-300 mb-8 italic font-light editable" contenteditable="true">"You can’t finish all the fish in the ocean by yourself. Be content with your growth every single day."</p>
+                
+                <div class="inline-block px-12 py-4 bg-[#F559EF] text-white rounded-full font-black uppercase tracking-[0.2em] text-sm shadow-xl hover:scale-105 transition-transform cursor-pointer editable" contenteditable="true">
+                    AbuYusroh Trading
+                </div>
+            </div>
+
+            <div class="mt-auto pt-10 text-center border-t border-white/10">
+                <h3 class="text-xl font-black text-[#F559EF] tracking-tighter">ABUYUSROH TRADING</h3>
+                <p class="text-[10px] text-gray-500 uppercase tracking-[0.5em]">Simplicity . Structure . Success</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleEdit() {
+            const editBtn = document.getElementById('editBtn');
+            const editables = document.querySelectorAll('.editable');
+            const isEditing = editables[0].contentEditable === 'true';
+
+            editables.forEach(el => {
+                el.contentEditable = !isEditing;
+                if (!isEditing) {
+                    el.classList.remove('editable');
+                    el.style.outline = 'none';
+                } else {
+                    el.classList.add('editable');
+                }
+            });
+
+            editBtn.innerHTML = isEditing ? '<i class="fas fa-edit mr-2"></i> Enable Edit Mode' : '<i class="fas fa-save mr-2"></i> Disable Edit Mode';
+            editBtn.classList.toggle('bg-white/10');
+            editBtn.classList.toggle('bg-green-600');
+        }
+
+        function triggerUpload(container) {
+            const input = container.querySelector('input[type="file"]');
+            if (input) input.click();
+        }
+
+        function previewImage(input) {
+            const container = input.closest('.img-placeholder');
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover rounded-[2rem]">`;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>
